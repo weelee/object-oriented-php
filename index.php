@@ -16,6 +16,7 @@ $returnData = [
     "Troubleshooting",
     "Maintennance",
     "Feedback and Complains",
+    "Copyright Notices",
   ],
   "ISBN" => "1234-5678-9012",
   "Publisher" => "Learning Matrix",

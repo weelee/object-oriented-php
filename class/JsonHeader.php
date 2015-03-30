@@ -5,6 +5,11 @@ class JsonHeader
   private $strWhatAmI = "Class JsonHeader";
   public $data;
 
+  public function __construct ()
+  {
+
+  }
+ 
   public function whatAmI ()
   {
     echo $this->strWhatAmI;
