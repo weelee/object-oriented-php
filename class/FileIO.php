@@ -6,7 +6,7 @@ class FileIO
   private $ioFileHandler;
   private $ioFileMode;
 
-  public static $ioFileMode = [
+  private $ioFileModes = [
     "r", 
     "r+", 
     "w", 
@@ -40,7 +40,7 @@ class FileIO
   {
     if ($mode != null)
     {
-      if (in_array ($mode, $this->ioFileMode))
+      if (in_array ($mode, $this->ioFileModes))
       {
         $this->ioFileMode = $mode;
       }
