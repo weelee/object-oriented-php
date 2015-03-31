@@ -2,17 +2,21 @@
 
 class JsonHeader
 {
-  private $strWhatAmI = "Class JsonHeader";
   public $data;
 
   public function __construct ()
   {
 
   }
+
+  public function __destruct ()
+  {
+    
+  }
  
   public function whatAmI ()
   {
-    echo $this->strWhatAmI;
+    echo __CLASS__;
   }
 
   public function returnJson ($returndata = null)

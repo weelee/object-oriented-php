@@ -1,6 +1,7 @@
 <?php
 
-include_once ("class/JsonHeader.php");
+require_once ("class/JsonHeader.php");
+require_once ("class/Logger.php");
 
 $returnData = [
   "Title" => "How to do OOP in PHP",
@@ -30,7 +31,15 @@ $returnData = [
   ],
 ];
 
+$log = new Logger;
+$log->write ("Title: " . $returnData["Title"]);
+$log->write ("Author: " . $returnData["Author"]);
+$log->write ("ISBN: " . $returnData["ISBN"]);
+$log->write ("Publisher: " . $returnData["Publisher"]);
+$log->write ("Year: " . $returnData["Release Date"]["Year"]);
+
 $returner = new JsonHeader;
+// $returner->whatAmI ();
 $returner->data = $returnData;
 $returner->returnJson ();
 

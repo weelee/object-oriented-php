@@ -1,0 +1,5 @@
+20150331.113853 Title: How to do OOP in PHP
+20150331.113853 Author: Generous Internet Users
+20150331.113853 ISBN: 1234-5678-9012
+20150331.113853 Publisher: Learning Matrix
+20150331.113853 Year: 2015
