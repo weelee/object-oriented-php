@@ -1,6 +1,8 @@
 <?php
 
-class Logger
+require_once ("class/FileIO.php*");
+
+class Logger implements FileIO
 {
   private $stringLogFilename = "logfile.txt";
   private $handler;
@@ -65,9 +67,15 @@ class Logger
     fclose ($this->handler);
   }
 
+  public function __toString ()
+  {
+    return $this->getProperty();
+  }
+
   public function write ($content, $boolIncludeTimestamp = true)
   {
     $this->openLogFileForAppending ();
+    
     if ($this->handler != false)
     {
       if ($boolIncludeTimestamp == true)

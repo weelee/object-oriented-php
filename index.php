@@ -31,7 +31,7 @@ $returnData = [
   ],
 ];
 
-$log = new Logger;
+$log = new Logger ("index.log");
 $log->write ("Title: " . $returnData["Title"]);
 $log->write ("Author: " . $returnData["Author"]);
 $log->write ("ISBN: " . $returnData["ISBN"]);
