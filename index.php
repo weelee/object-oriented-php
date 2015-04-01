@@ -2,44 +2,36 @@
 
 require_once ("class/JsonHeader.php");
 require_once ("class/Logger.php");
+require_once ("class/FileIO.php");
+require_once ("class/HtmlPrinter.php");
 
-$returnData = [
-  "Title" => "How to do OOP in PHP",
-  "Author" => "Generous Internet Users",
-  "Content" => [
-    "Preface",
-    "Introduction",
-    "So You Want to Object-Orientate Your PHP",
-    "Prerequisites",
-    "What is OOP",
-    "What are Classes and Objects",
-    "How to put into practice",
-    "Troubleshooting",
-    "Maintennance",
-    "Feedback and Complains",
-    "Copyright Notices",
-  ],
-  "ISBN" => "1234-5678-9012",
-  "Publisher" => "Learning Matrix",
-  "Release Date" => [
-    "Year" => "2015",
-    "Month" => "03",
-    "Date" => "29",
-    "Hour" => "23",
-    "Minute" => "59",
-    "Second" => "59",
-  ],
-];
+$jsonfile = new FileIO ("data/bookdata.json");
+$jsondata = json_decode ($jsonfile->toString (), true);
 
-$log = new Logger ("index.log");
-$log->write ("Title: " . $returnData["Title"]);
-$log->write ("Author: " . $returnData["Author"]);
-$log->write ("ISBN: " . $returnData["ISBN"]);
-$log->write ("Publisher: " . $returnData["Publisher"]);
-$log->write ("Year: " . $returnData["Release Date"]["Year"]);
+$logger = new Logger ("index.log");
+$logger->log ("START");
+/*
+foreach ($jsondata["Books"] as $book)
+{
+  $logger->log ("Title: " . $book["Title"]);
+  $logger->log ("Author: " . $book["Author"]);
+  $logger->log ("ISBN: " . $book["ISBN"]);
+  $logger->log ("Publisher: " . $book["Publisher"]);
+  $logger->log ("Year: " . $book["Release Date"]["Year"]);
+  $logger->log ("-------", false);
+}
+$logger->log ("=======", false);
+*/
 
-$returner = new JsonHeader;
-$returner->data = $returnData;
-$returner->returnJson ();
+// $returner = new JsonHeader;
+// $returner->data = $jsondata;
+// $returner->returnJson ();
 
+$logfile = new FileIO ("data/yada.txt");
+$htmler = new HtmlPrinter;
+$htmler->write ('body { font-family: Arial, Helvetica, sans-serif; color: #002a5b; }', 'style', null, false);
+$htmler->write ('Object Oriented PHP', '<h1>');
+$htmler->write ($logfile->toString (), 'div', ['class' => 'file-content', 'id' => 'yada']);
+
+$logger->log ("DONE");
 ?>

@@ -26,7 +26,7 @@ class Logger extends FileIO
     return $this->getProperty();
   }
 
-  public function write ($content, $boolIncludeTimestamp = true)
+  public function log ($content, $boolIncludeTimestamp = true)
   {
     if ($boolIncludeTimestamp == true)
     {

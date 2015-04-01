@@ -90,17 +90,17 @@ class FileIO
     }
   }
 
-  public function readToString ()
+  public function toString ()
   {
     return file_get_contents ($this->ioFilename);
   }
 
-  public function readToArray ()
+  public function toArray ()
   {
     return file ($this->ioFilename);
   }
 
-  public function readToBuffer ()
+  public function toBuffer ()
   {
     readfile ($this->ioFilename);
   }
