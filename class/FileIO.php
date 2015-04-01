@@ -31,11 +31,6 @@ class FileIO
     
   }
  
-  public function whatAmI ()
-  {
-    echo __CLASS__;
-  }
-
   private function openIOFile ($mode = null)
   {
     if ($mode != null)

@@ -13,12 +13,12 @@ class JsonHeader
   {
     
   }
- 
-  public function whatAmI ()
-  {
-    echo __CLASS__;
-  }
 
+  public function __toString ()
+  {
+    return $this->getProperty();
+  }
+ 
   public function returnJson ($returndata = null)
   {
     if ($returndata == null)

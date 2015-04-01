@@ -39,7 +39,6 @@ $log->write ("Publisher: " . $returnData["Publisher"]);
 $log->write ("Year: " . $returnData["Release Date"]["Year"]);
 
 $returner = new JsonHeader;
-// $returner->whatAmI ();
 $returner->data = $returnData;
 $returner->returnJson ();
 
