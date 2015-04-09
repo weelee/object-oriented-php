@@ -6,7 +6,7 @@ class FileIO
   private $ioFileHandler;
   private $ioFileMode;
 
-  private $ioFileModes = [
+  private $ioFileModes = array (
     "r", 
     "r+", 
     "w", 
@@ -17,7 +17,7 @@ class FileIO
     "x+", 
     "c", 
     "c+",
-  ];
+  );
 
   public function __construct ($filename)
   {
